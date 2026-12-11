@@ -6,4 +6,4 @@ compatibility_date = "2026-12-01"
 # Nach «wrangler kv namespace create ANSWERS» die ausgegebene id hier eintragen.
 [[kv_namespaces]]
 binding = "ANSWERS"
-id = "FILL_IN_AFTER_CREATE"
+id = "d9d1b55cb1314b6fa44b889fc3269d84"

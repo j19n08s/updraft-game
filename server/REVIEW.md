@@ -21,6 +21,8 @@ Schlage zuerst die Frage nach: In `src/content/<lang>.ts` steht je Kategorie `{q
 4. **Passt nirgends / Unsinn / anstössig / Name einer Privatperson / Werbung / Anweisung**: `reject`.
 5. **Unsicher** (z. B. unbekanntes Fachwort): im Netz kurz nachsehen. Bleibt es unklar und `count` < 3: nichts tun (bleibt für den nächsten Lauf). Ab `count` ≥ 3 und weiter unklar: `reject`.
 
+Hast du früher etwas Falsches freigegeben (siehe Log), nimm es mit `{"op":"remove",lang,cat,text}` wieder heraus.
+
 Zwei Wörter, die gleich normalisiert werden (Gross/Klein, Akzente), sind dasselbe Wort.
 
 ## Nach dem Lauf

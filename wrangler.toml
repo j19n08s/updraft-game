@@ -3,7 +3,10 @@ name = "updraft-learn"
 main = "server/worker.js"
 compatibility_date = "2026-12-01"
 
-# Nach «wrangler kv namespace create ANSWERS» die ausgegebene id hier eintragen.
-[[kv_namespaces]]
-binding = "ANSWERS"
-id = "d9d1b55cb1314b6fa44b889fc3269d84"
+[[durable_objects.bindings]]
+name = "STATE"
+class_name = "UpdraftState"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["UpdraftState"]

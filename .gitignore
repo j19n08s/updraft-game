@@ -3,3 +3,5 @@ dist
 server/data.json
 *.tmp
 .env*
+.wrangler
+.dev.vars

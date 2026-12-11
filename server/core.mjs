@@ -134,6 +134,7 @@ export function createApp({ store, adminToken = '', clock = () => Date.now() }) 
    *          mit `from` wird dabei der Eintrag in der Warteschlange entfernt (Umsortieren / Übersetzen).
    * reject:  {op:'reject', lang, cat, text}  löscht aus der Warteschlange und merkt sich das Wort als «nein».
    * drop:    {op:'drop', lang, cat, text}    löscht aus der Warteschlange, ohne es zu sperren (z. B. «prüfen später»).
+   * remove:  {op:'remove', lang, cat, text}  nimmt ein bereits freigegebenes Wort wieder heraus (Korrektur).
    */
   async function decide(s, a) {
     const ok = (r) => ({ ...a, ...r });
@@ -163,6 +164,13 @@ export function createApp({ store, adminToken = '', clock = () => Date.now() }) 
       const had = removePending(a.lang, a.cat, c.key);
       if (a.op === 'reject') (s.rejected[a.lang] ??= {})[c.key] = 1;
       return ok({ done: a.op, had });
+    }
+    if (a.op === 'remove') { // ein freigegebenes Wort wieder entfernen (Korrektur)
+      if (!CATS.includes(a.cat)) return ok({ error: 'cat' });
+      const m = s.approved[a.lang]?.[a.cat];
+      if (!m || !m[c.key]) return ok({ done: 'remove', had: false });
+      delete m[c.key]; if (!Object.keys(m).length) delete s.approved[a.lang][a.cat];
+      return ok({ done: 'remove', had: true });
     }
     return ok({ error: 'op' });
   }

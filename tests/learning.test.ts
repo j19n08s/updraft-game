@@ -119,6 +119,13 @@ test('Admin: ungültige Aktionen werden gemeldet, nichts geht kaputt', async () 
   assert.ok(s.body.en.approved >= 4);
 });
 
+test('Entfernen: ein freigegebenes Wort kann korrigiert werden', async () => {
+  const r = await admin('/admin/decide', { actions: [{ op: 'remove', lang: 'de', cat: 'animal', text: 'Quokka' }, { op: 'remove', lang: 'de', cat: 'animal', text: 'Quokka' }] });
+  assert.deepEqual(r.body.results.map((x: any) => x.had), [true, false]);
+  assert.equal((await answers('de')).animal, undefined);
+  await admin('/admin/decide', { actions: [{ op: 'approve', lang: 'de', cat: 'animal', text: 'Quokka', n: 3 }] }); // zurück für den Neustart-Test
+});
+
 test('Neustart: Freigegebenes und Warteschlange bleiben erhalten', async () => {
   const before = await answers('de');
   await stop();

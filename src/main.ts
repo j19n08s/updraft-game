@@ -320,7 +320,7 @@ async function boot(): Promise<void> {
   const fromSdk = sdk.locale().slice(0, 2).toLowerCase();
   setLang(saved && (LANGS as readonly string[]).includes(saved) ? (saved as Lang)
     : (LANGS as readonly string[]).includes(fromSdk) ? (fromSdk as Lang) : detectLang());
-  await syncLearned(lang);
+  void syncLearned(lang); // Hintergrund: lokale Wörter sofort, gemeinsame sobald der Server antwortet (blockiert den Start nicht)
   menu();
   sdk.loadingStop();
 }

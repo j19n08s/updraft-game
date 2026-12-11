@@ -1,0 +1,41 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1020; color: #f4f1ff; font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif; user-select: none; -webkit-user-select: none; }
+canvas#sky { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#app { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 2.2vh 3vw; pointer-events: none; }
+#app > * { pointer-events: auto; }
+.hud { width: 100%; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.chip { background: rgba(10,16,40,.62); border: 2px solid rgba(255,255,255,.18); border-radius: 14px; padding: 6px 14px; min-width: 110px; backdrop-filter: blur(4px); }
+.chip small { display: block; font-size: 11px; letter-spacing: .14em; opacity: .7; }
+.chip b { font-size: clamp(20px, 3.6vh, 30px); }
+.dots { display: flex; gap: 6px; justify-content: center; margin-top: 4px; }
+.dots i { width: 14px; height: 14px; border-radius: 4px; background: rgba(255,255,255,.2); }
+.dots i.on { background: #ffd166; } .dots i.cur { background: #ff6b8b; }
+.center { text-align: center; max-width: 720px; width: 100%; }
+h1 { font-size: clamp(40px, 11vh, 92px); letter-spacing: .08em; margin: 0; text-shadow: 0 4px 0 #ff6b8b, 0 8px 24px rgba(0,0,0,.4); }
+.tag { opacity: .85; margin: 6px 0 14px; font-size: clamp(14px, 2.4vh, 20px); }
+.card { background: rgba(10,16,40,.7); border: 2px solid rgba(255,255,255,.2); border-radius: 18px; padding: 14px 20px; backdrop-filter: blur(5px); }
+.prompt { font-size: clamp(22px, 5vh, 40px); font-weight: 700; line-height: 1.15; }
+.kicker { font-size: 12px; letter-spacing: .18em; color: #ff9db3; margin-bottom: 6px; }
+ul.how { list-style: none; padding: 0; margin: 10px auto 14px; text-align: left; display: inline-block; font-size: clamp(13px, 2.2vh, 17px); }
+ul.how li::before { content: '▲ '; color: #ffd166; }
+button { font: inherit; font-weight: 800; letter-spacing: .1em; color: #0b1020; background: #ffd166; border: 0; border-radius: 14px; padding: 12px 26px; cursor: pointer; box-shadow: 0 4px 0 #c9982f; }
+button:hover { filter: brightness(1.08); } button:active { transform: translateY(3px); box-shadow: 0 1px 0 #c9982f; }
+button.alt { background: #cfe4ff; box-shadow: 0 4px 0 #8aa6cf; }
+button:disabled { opacity: .45; cursor: default; }
+.row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+.bottom { width: 100%; display: flex; justify-content: center; align-items: center; gap: 12px; padding-bottom: 1vh; }
+.timer { width: 54px; height: 54px; border-radius: 50%; border: 3px solid #5de0ff; display: grid; place-items: center; font-weight: 800; font-size: 22px; background: rgba(10,16,40,.7); }
+.timer.low { border-color: #ff6b8b; color: #ff6b8b; }
+input.ans { flex: 1; max-width: 520px; font: inherit; font-size: clamp(18px, 3.4vh, 26px); padding: 12px 16px; border-radius: 14px; border: 2px solid #5de0ff; background: rgba(10,16,40,.85); color: #fff; outline: none; user-select: text; -webkit-user-select: text; }
+.tier { font-size: clamp(28px, 7vh, 56px); font-weight: 900; letter-spacing: .06em; }
+.t0 { color: #b8c4e0; } .t1 { color: #7fd1ff; } .t2 { color: #7dffb0; } .t3 { color: #ffd166; } .t4 { color: #ff7ad9; text-shadow: 0 0 18px #ff7ad9; }
+.tz { color: #ff6b8b; } .to { color: #c9a8ff; }
+.big { font-size: clamp(18px, 3.4vh, 26px); margin: 4px 0; }
+.dim { opacity: .75; font-size: clamp(13px, 2.2vh, 17px); }
+table.sum { width: 100%; border-collapse: collapse; font-size: clamp(12px, 2.1vh, 16px); text-align: left; margin-top: 8px; }
+table.sum td { padding: 3px 6px; border-bottom: 1px solid rgba(255,255,255,.12); } table.sum td:last-child { text-align: right; white-space: nowrap; }
+select { font: inherit; background: rgba(10,16,40,.8); color: #fff; border: 2px solid rgba(255,255,255,.25); border-radius: 10px; padding: 6px 8px; }
+.top-right { display: flex; gap: 8px; align-items: center; }
+@media (max-height: 520px) { .tag { margin: 2px 0 6px; } ul.how { margin: 4px auto 8px; } button { padding: 8px 18px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+button.adbtn { background: #cfe4ff; box-shadow: 0 4px 0 #8aa6cf; padding: 12px 18px; font-size: 14px; min-width: 150px; }

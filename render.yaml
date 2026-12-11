@@ -1,0 +1,16 @@
+# Render-Blueprint für den Updraft-Lernserver (nur server/, kein Spielbau nötig).
+services:
+  - type: web
+    name: updraft-learn
+    runtime: node
+    plan: starter            # «free» hat keinen Speicher: gelernte Antworten gingen bei jedem Neustart verloren
+    buildCommand: echo ok
+    startCommand: node server/server.mjs
+    healthCheckPath: /answers?lang=en
+    envVars:
+      - key: DATA
+        value: /data/answers.json
+    disk:
+      name: answers
+      mountPath: /data
+      sizeGB: 1

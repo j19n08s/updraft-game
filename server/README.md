@@ -1,39 +1,33 @@
 # Updraft-Lernserver
 
-CrazyGames liefert nur die Spieldateien aus. Der Server für gelernte Antworten muss deshalb
-**ausserhalb** laufen und muss **https** haben (das Spiel läuft auf https). Das Spiel spielt auch ohne
-ihn: Dann lernt es nur auf dem eigenen Gerät.
+CrazyGames liefert nur die Spieldateien aus. Gelernte Antworten brauchen einen Server **ausserhalb** (https).
+Das Spiel läuft auch ohne ihn: Dann lernt es nur auf dem eigenen Gerät.
 
-## Lokal testen
-    node server/server.mjs                      # Port 8787, Daten in server/data.json
-    $env:VITE_LEARN_URL="http://localhost:8787"; npm run dev
+## Ablauf
+1. Ein Spieler tippt ein Wort, das nicht in der Liste steht → es zählt 30 Punkte («Eigenes») und geht als **Meldung** an den Server (nur Sprache, Kategorie, Text).
+2. Der Server legt es in die **Warteschlange**. Für andere Spieler ist es dort noch unsichtbar.
+3. Ein geplanter Prüf-Job (siehe `REVIEW.md`, 4× täglich) liest die Warteschlange und entscheidet je Wort: aufnehmen und in alle Sprachen übersetzen, in eine andere Frage einsortieren oder löschen.
+4. Das Spiel lädt beim Start nur die **geprüften** Wörter.
 
-## Ins Netz (eine der Möglichkeiten)
-**Render / Railway / Fly.io (normaler Node-Server):** neues «Web Service» aus diesem Ordner,
-Start-Befehl `node server/server.mjs`, einen Speicher («Disk», Pfad z. B. `/data`) einhängen und
-`DATA=/data/answers.json` setzen. Ohne Disk gehen die Daten bei jedem Neustart verloren.
+## Schnittstellen (`core.mjs`)
+- `GET /answers?lang=de` – geprüfte Wörter (öffentlich)
+- `POST /report {lang, cat, text}` – Meldung (öffentlich, pro Gerät/Tag begrenzt)
+- `GET /admin/pending`, `GET /admin/stats`, `POST /admin/decide` – nur mit `Authorization: Bearer <ADMIN_TOKEN>`
 
-**Cloudflare (kostenlos, ohne eigenen Server):** `server/worker.js` als Worker anlegen, einen
-KV-Namespace mit dem Bindungsnamen `ANSWERS` verbinden.
+## Hosting
+**Cloudflare Worker + KV (empfohlen, gratis und dauerhaft):** `wrangler.toml` im Hauptordner.
+Render-Gratis ist ungeeignet: Der Dienst schläft ein und verliert seine Daten bei jedem Neustart.
+
+    npx wrangler kv namespace create ANSWERS      # id in wrangler.toml eintragen
+    npx wrangler secret put ADMIN_TOKEN           # langes Zufallsgeheimnis
+    npx wrangler deploy
+
+Grenze: KV erlaubt am Tag rund 1000 Schreibvorgänge (jede Meldung und jede Entscheidung schreibt einmal).
+
+**Eigener Node-Server (lokal oder mit Disk):** `ADMIN_TOKEN=… DATA=/pfad/data.json node server/server.mjs`
 
 ## Mit dem Spiel verbinden
-Adresse (ohne `/` am Ende) beim Bauen angeben, dann das ZIP für CrazyGames bauen:
-
-    $env:VITE_LEARN_URL="https://dein-server.example"; npm run build
-
-## Regeln des Servers
-Ab 3 verschiedenen Geräten (IP) zählt eine Antwort für alle. Pro IP: eine Meldung je Antwort und Tag,
-höchstens 40 Meldungen am Tag. Schimpfwörter und Tastaturgekritzel werden abgelehnt, höchstens
-20000 Antworten pro Sprache. Hinter einem Proxy muss `x-forwarded-for` gesetzt sein (Render usw. tun das).
+    $env:VITE_LEARN_URL="https://dein-worker.workers.dev"; npm run build
 
 ## CrazyGames
-Beim Einreichen den Server nennen. Gesendet werden nur Sprache, Kategorie und der getippte Text, keine
-persönlichen Daten. Das Laden beim Start hat ein 4-Sekunden-Limit und bremst den Spielstart nicht.
-
-## Render, Schritt für Schritt
-1. Den Ordner `crazygame4` in ein eigenes GitHub-Repository hochladen (Konto: du).
-2. render.com → **New → Blueprint** → das Repository wählen. `render.yaml` legt Dienst und Speicher an.
-3. Plan **Starter** (rund 7 USD/Monat) bestätigen: Nur damit gibt es einen Speicher («Disk»).
-   Der kostenlose Plan schläft ein und verliert die Daten beim Neustart.
-4. Wenn der Dienst «Live» ist, `https://<name>.onrender.com/answers?lang=en` im Browser öffnen: Es muss `{}` erscheinen.
-5. Spiel mit dieser Adresse bauen (siehe oben, `VITE_LEARN_URL`) und das ZIP bei CrazyGames hochladen.
+Beim Einreichen den Server nennen. Gesendet werden nur Sprache, Kategorie und der getippte Text.

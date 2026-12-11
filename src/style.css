@@ -39,3 +39,24 @@ select { font: inherit; background: rgba(10,16,40,.8); color: #fff; border: 2px 
 @media (max-height: 520px) { .tag { margin: 2px 0 6px; } ul.how { margin: 4px auto 8px; } button { padding: 8px 18px; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 button.adbtn { background: #cfe4ff; box-shadow: 0 4px 0 #8aa6cf; padding: 12px 18px; font-size: 14px; min-width: 150px; }
+
+.tier, .big { animation: rise .35s ease-out both; }
+@keyframes rise { from { transform: translateY(10px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+.age { position: fixed; left: 3vw; bottom: 2.4vh; font-size: 12px; font-weight: 800; letter-spacing: .1em; padding: 4px 9px; border: 2px solid rgba(255,255,255,.35); border-radius: 8px; opacity: .8; pointer-events: none; }
+#app { padding-bottom: 8vh; }
+.tag { text-shadow: 0 1px 6px rgba(10,16,40,.85), 0 0 2px rgba(10,16,40,.9); font-weight: 700; }
+.age { opacity: 1; background: rgba(10,16,40,.75); }
+.sumscroll { max-height: calc(100vh - 260px); min-height: 90px; overflow: auto; margin-top: 6px; }
+.bottom { flex-wrap: wrap; }
+@media (min-height: 800px) and (min-width: 1100px) {
+  .center { max-width: 960px; }
+  table.sum { font-size: 22px; } .sumscroll { max-height: calc(100vh - 360px); }
+  .dim { font-size: 21px; } ul.how { font-size: 22px; } .kicker { font-size: 15px; }
+  button { font-size: 22px; padding: 16px 34px; } button.adbtn { font-size: 18px; min-width: 200px; }
+  .timer { width: 70px; height: 70px; font-size: 28px; }
+}
+@media (max-width: 600px) {
+  .sumscroll { max-height: calc(100vh - 400px); }
+  .chip { min-width: 80px; padding: 4px 10px; } .chip b { white-space: nowrap; }
+  button { padding: 10px 16px; letter-spacing: .06em; }
+}

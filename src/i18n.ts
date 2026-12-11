@@ -15,7 +15,7 @@ export interface Strings {
   quips: [string, string, string, string, string];
   ownQuip: string; pts: string; rose: string;
   summary: string; height: string; best: string; better: string; share: string; copied: string; again: string; menu: string;
-  language: string; sound: string; second: string; secondAsk: string; hint: string; hintAsk: string; watch: string; useCoins: string; skip: string; hintShow: string; coinsLabel: string; adblock: string; adPlaying: string; ready: string; altitude: string; score: string;
+  language: string; sound: string; second: string; secondAsk: string; hint: string; hintAsk: string; watch: string; useCoins: string; skip: string; hintShow: string; coinsLabel: string; adblock: string; adPlaying: string; days: string; ready: string; altitude: string; score: string;
 }
 
 export const T: Record<Lang, Strings> = {
@@ -30,6 +30,7 @@ export const T: Record<Lang, Strings> = {
     ownQuip: 'Not on our list, but we will take it.', pts: 'PTS', rose: 'up',
     summary: 'LANDING REPORT', height: 'HEIGHT', best: 'Best', better: 'Could have scored more with', share: 'COPY RESULT', copied: 'Copied!', again: 'FLY AGAIN', menu: 'MENU',
     second: "SECOND CHANCE", secondAsk: "Try this prompt once more?", hint: "HINT", hintAsk: "Get a hint for the next prompt?", watch: "WATCH A VIDEO", useCoins: "USE {n} COINS", skip: "CONTINUE WITHOUT AD", hintShow: "Hint: {n} letters, starts with {L}", coinsLabel: "COINS", adblock: "Ad blocker detected: the video bonuses are off. Everything else works.", adPlaying: "Ad playing…",
+    days: "DAYS FLOWN",
     language: 'Language', sound: 'Sound', ready: 'READY', altitude: 'HEIGHT', score: 'SCORE',
   },
   de: {
@@ -39,10 +40,11 @@ export const T: Record<Lang, Strings> = {
     starts: 'mit dem Anfangsbuchstaben {L}', ends: 'die auf {L} endet', has: 'in dem der Buchstabe {L} vorkommt',
     tiers: ['ALLTAG', 'KLASSIKER', 'GEHEIMTIPP', 'RARITÄT', 'UNIKAT'], own: 'EIGENES', zero: 'BODENKONTAKT',
     zeroEmpty: 'Keine Antwort gezählt.', zeroLetter: 'Falscher Buchstabe.', zeroBlocked: 'Das zählt nicht.', zeroRepeat: 'Das hast du schon gesagt.', zeroTime: 'Zeit abgelaufen.',
-    quips: ['Das sagen alle.', 'Solide und bekannt.', 'Jetzt wird es spannend.', 'Daran denken nur wenige.', 'Das findet fast niemand.'],
+    quips: ['Das sagt jeder.', 'Solide, aber bekannt.', 'Lowkey stark.', 'Das crazy, daran denken nur wenige.', 'Fast niemand findet das. Aura!'],
     ownQuip: 'Nicht auf unserer Liste, aber wir lassen es gelten.', pts: 'PKT', rose: 'höher',
     summary: 'LANDEBERICHT', height: 'HÖHE', best: 'Bestwert', better: 'Mehr Punkte hätte gegeben', share: 'ERGEBNIS KOPIEREN', copied: 'Kopiert!', again: 'NOCHMAL FLIEGEN', menu: 'MENÜ',
     second: "ZWEITE CHANCE", secondAsk: "Diese Frage noch einmal versuchen?", hint: "TIPP", hintAsk: "Einen Tipp für die nächste Frage holen?", watch: "VIDEO ANSEHEN", useCoins: "{n} MÜNZEN EINSETZEN", skip: "OHNE WERBUNG WEITER", hintShow: "Tipp: {n} Buchstaben, beginnt mit {L}", coinsLabel: "MÜNZEN", adblock: "Werbeblocker erkannt: Die Video-Boni sind aus. Alles andere funktioniert.", adPlaying: "Werbung läuft…",
+    days: "TAGE GEFLOGEN",
     language: 'Sprache', sound: 'Ton', ready: 'BEREIT', altitude: 'HÖHE', score: 'PUNKTE',
   },
   fr: {
@@ -56,6 +58,7 @@ export const T: Record<Lang, Strings> = {
     ownQuip: "Pas dans notre liste, mais on l'accepte.", pts: 'PTS', rose: 'plus haut',
     summary: "BILAN D'ATTERRISSAGE", height: 'ALTITUDE', best: 'Record', better: 'Tu aurais gagné plus avec', share: 'COPIER LE RÉSULTAT', copied: 'Copié !', again: 'REVOLER', menu: 'MENU',
     second: "SECONDE CHANCE", secondAsk: "Réessayer cette question ?", hint: "INDICE", hintAsk: "Un indice pour la question suivante ?", watch: "REGARDER UNE VIDÉO", useCoins: "UTILISER {n} PIÈCES", skip: "CONTINUER SANS PUB", hintShow: "Indice : {n} lettres, commence par {L}", coinsLabel: "PIÈCES", adblock: "Bloqueur de pub détecté : les bonus vidéo sont désactivés. Tout le reste fonctionne.", adPlaying: "Pub en cours…",
+    days: "JOURS DE VOL",
     language: 'Langue', sound: 'Son', ready: 'PRÊT', altitude: 'ALTITUDE', score: 'SCORE',
   },
   es: {
@@ -69,6 +72,7 @@ export const T: Record<Lang, Strings> = {
     ownQuip: 'No está en nuestra lista, pero la aceptamos.', pts: 'PTS', rose: 'más alto',
     summary: 'INFORME DE ATERRIZAJE', height: 'ALTURA', best: 'Récord', better: 'Habrías sumado más con', share: 'COPIAR RESULTADO', copied: '¡Copiado!', again: 'VOLAR OTRA VEZ', menu: 'MENÚ',
     second: "SEGUNDA OPORTUNIDAD", secondAsk: "¿Intentar esta pregunta otra vez?", hint: "PISTA", hintAsk: "¿Una pista para la siguiente pregunta?", watch: "VER UN VÍDEO", useCoins: "USAR {n} MONEDAS", skip: "CONTINUAR SIN ANUNCIO", hintShow: "Pista: {n} letras, empieza por {L}", coinsLabel: "MONEDAS", adblock: "Bloqueador de anuncios detectado: los bonus de vídeo están desactivados. Todo lo demás funciona.", adPlaying: "Anuncio en curso…",
+    days: "DÍAS VOLADOS",
     language: 'Idioma', sound: 'Sonido', ready: 'LISTO', altitude: 'ALTURA', score: 'PUNTOS',
   },
   it: {
@@ -82,6 +86,7 @@ export const T: Record<Lang, Strings> = {
     ownQuip: 'Non è nella nostra lista, ma la accettiamo.', pts: 'PT', rose: 'più su',
     summary: 'RAPPORTO DI ATTERRAGGIO', height: 'ALTEZZA', best: 'Record', better: 'Avresti fatto di più con', share: 'COPIA RISULTATO', copied: 'Copiato!', again: 'VOLA ANCORA', menu: 'MENU',
     second: "SECONDA POSSIBILITÀ", secondAsk: "Riprovare questa domanda?", hint: "INDIZIO", hintAsk: "Un indizio per la prossima domanda?", watch: "GUARDA UN VIDEO", useCoins: "USA {n} MONETE", skip: "CONTINUA SENZA PUBBLICITÀ", hintShow: "Indizio: {n} lettere, inizia con {L}", coinsLabel: "MONETE", adblock: "Blocco pubblicità rilevato: i bonus video sono disattivati. Tutto il resto funziona.", adPlaying: "Pubblicità in corso…",
+    days: "GIORNI DI VOLO",
     language: 'Lingua', sound: 'Suono', ready: 'PRONTO', altitude: 'ALTEZZA', score: 'PUNTI',
   },
   pt: {
@@ -95,6 +100,7 @@ export const T: Record<Lang, Strings> = {
     ownQuip: 'Não está na nossa lista, mas aceitamos.', pts: 'PTS', rose: 'mais alto',
     summary: 'RELATÓRIO DE POUSO', height: 'ALTURA', best: 'Recorde', better: 'Teria somado mais com', share: 'COPIAR RESULTADO', copied: 'Copiado!', again: 'VOAR DE NOVO', menu: 'MENU',
     second: "SEGUNDA CHANCE", secondAsk: "Tentar esta pergunta de novo?", hint: "DICA", hintAsk: "Uma dica para a próxima pergunta?", watch: "ASSISTIR A UM VÍDEO", useCoins: "USAR {n} MOEDAS", skip: "CONTINUAR SEM ANÚNCIO", hintShow: "Dica: {n} letras, começa com {L}", coinsLabel: "MOEDAS", adblock: "Bloqueador de anúncios detectado: os bônus em vídeo estão desligados. O resto funciona.", adPlaying: "Anúncio em andamento…",
+    days: "DIAS DE VOO",
     language: 'Idioma', sound: 'Som', ready: 'PRONTO', altitude: 'ALTURA', score: 'PONTOS',
   },
   nl: {
@@ -108,6 +114,7 @@ export const T: Record<Lang, Strings> = {
     ownQuip: 'Niet op onze lijst, maar we laten het gelden.', pts: 'PNT', rose: 'hoger',
     summary: 'LANDINGSRAPPORT', height: 'HOOGTE', best: 'Record', better: 'Meer punten had gegeven', share: 'RESULTAAT KOPIËREN', copied: 'Gekopieerd!', again: 'OPNIEUW VLIEGEN', menu: 'MENU',
     second: "TWEEDE KANS", secondAsk: "Deze vraag nog een keer proberen?", hint: "HINT", hintAsk: "Een hint voor de volgende vraag?", watch: "VIDEO KIJKEN", useCoins: "{n} MUNTEN GEBRUIKEN", skip: "DOORGAAN ZONDER ADVERTENTIE", hintShow: "Hint: {n} letters, begint met {L}", coinsLabel: "MUNTEN", adblock: "Adblocker gedetecteerd: de videobonussen staan uit. Al het andere werkt.", adPlaying: "Advertentie bezig…",
+    days: "DAGEN GEVLOGEN",
     language: 'Taal', sound: 'Geluid', ready: 'KLAAR', altitude: 'HOOGTE', score: 'SCORE',
   },
   pl: {
@@ -121,6 +128,7 @@ export const T: Record<Lang, Strings> = {
     ownQuip: 'Nie ma tego na naszej liście, ale uznajemy.', pts: 'PKT', rose: 'wyżej',
     summary: 'RAPORT Z LĄDOWANIA', height: 'WYSOKOŚĆ', best: 'Rekord', better: 'Więcej punktów dałoby', share: 'KOPIUJ WYNIK', copied: 'Skopiowano!', again: 'LEĆ JESZCZE RAZ', menu: 'MENU',
     second: "DRUGA SZANSA", secondAsk: "Spróbować tego pytania jeszcze raz?", hint: "PODPOWIEDŹ", hintAsk: "Podpowiedź do następnego pytania?", watch: "OBEJRZYJ FILM", useCoins: "UŻYJ {n} MONET", skip: "DALEJ BEZ REKLAMY", hintShow: "Podpowiedź: {n} liter, zaczyna się na {L}", coinsLabel: "MONETY", adblock: "Wykryto blokadę reklam: bonusy wideo są wyłączone. Reszta działa.", adPlaying: "Trwa reklama…",
+    days: "DNI LOTU",
     language: 'Język', sound: 'Dźwięk', ready: 'GOTOWY', altitude: 'WYSOKOŚĆ', score: 'PUNKTY',
   },
   tr: {
@@ -134,6 +142,7 @@ export const T: Record<Lang, Strings> = {
     ownQuip: 'Listemizde yok ama kabul ediyoruz.', pts: 'PUAN', rose: 'yukarı',
     summary: 'İNİŞ RAPORU', height: 'YÜKSEKLİK', best: 'Rekor', better: 'Şununla daha çok puan alırdın:', share: 'SONUCU KOPYALA', copied: 'Kopyalandı!', again: 'TEKRAR UÇ', menu: 'MENÜ',
     second: "İKİNCİ ŞANS", secondAsk: "Bu soruyu bir kez daha denemek ister misin?", hint: "İPUCU", hintAsk: "Sonraki soru için ipucu alınsın mı?", watch: "VİDEO İZLE", useCoins: "{n} JETON KULLAN", skip: "REKLAMSIZ DEVAM ET", hintShow: "İpucu: {n} harf, {L} ile başlıyor", coinsLabel: "JETON", adblock: "Reklam engelleyici bulundu: video bonusları kapalı. Geri kalan her şey çalışır.", adPlaying: "Reklam oynuyor…",
+    days: "UÇUŞ GÜNÜ",
     language: 'Dil', sound: 'Ses', ready: 'HAZIR', altitude: 'YÜKSEKLİK', score: 'PUAN',
   },
   ru: {
@@ -147,6 +156,7 @@ export const T: Record<Lang, Strings> = {
     ownQuip: 'Нет в нашем списке, но засчитаем.', pts: 'ОЧК', rose: 'выше',
     summary: 'ОТЧЁТ О ПОСАДКЕ', height: 'ВЫСОТА', best: 'Рекорд', better: 'Больше очков дало бы', share: 'КОПИРОВАТЬ РЕЗУЛЬТАТ', copied: 'Скопировано!', again: 'ЛЕТЕТЬ СНОВА', menu: 'МЕНЮ',
     second: "ВТОРОЙ ШАНС", secondAsk: "Попробовать этот вопрос ещё раз?", hint: "ПОДСКАЗКА", hintAsk: "Подсказка к следующему вопросу?", watch: "СМОТРЕТЬ ВИДЕО", useCoins: "ПОТРАТИТЬ {n} МОНЕТ", skip: "ДАЛЬШЕ БЕЗ РЕКЛАМЫ", hintShow: "Подсказка: {n} букв, начинается на {L}", coinsLabel: "МОНЕТЫ", adblock: "Обнаружен блокировщик рекламы: видео бонусы отключены. Всё остальное работает.", adPlaying: "Идёт реклама…",
+    days: "ДНЕЙ В ПОЛЁТЕ",
     language: 'Язык', sound: 'Звук', ready: 'ГОТОВ', altitude: 'ВЫСОТА', score: 'ОЧКИ',
   },
 };

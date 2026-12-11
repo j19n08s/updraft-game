@@ -11,9 +11,9 @@ const app = document.getElementById('app')!;
 const cv = document.getElementById('sky') as HTMLCanvasElement;
 const g = cv.getContext('2d')!;
 
-interface Save { best: number; dailyDate: string; dailyScore: number; sound: boolean; coins: number }
+interface Save { best: number; dailyDate: string; dailyScore: number; sound: boolean; coins: number; days: number }
 const SAVE_KEY = 'updraft.save';
-let save: Save = { best: 0, dailyDate: '', dailyScore: 0, sound: true, coins: 0 };
+let save: Save = { best: 0, dailyDate: '', dailyScore: 0, sound: true, coins: 0, days: 0 };
 function loadSave(): void {
   try { save = { ...save, ...JSON.parse(sdk.readSave(SAVE_KEY) ?? '{}') }; } catch { /* leer */ }
 }
@@ -105,13 +105,14 @@ function menu(): void {
   clearInterval(timerHandle); phase = 'menu'; alt = 0; sdk.gameplay(false);
   const doneToday = save.dailyDate === todayKey();
   app.innerHTML = `<div class="hud"><div class="chip"><small>${tx.best}</small><b>${fmtAlt(save.best * METERS_PER_POINT)}</b></div>
+    <div class="chip" style="text-align:center"><small>${tx.days}</small><b>${save.days}</b></div>
     <div class="chip" style="text-align:right"><small>${tx.coinsLabel}</small><b>${save.coins}</b></div></div>
     <div class="center"><h1>UPDRAFT</h1><div class="tag">${tx.tagline}</div>
       <div class="card"><ul class="how"><li>${tx.how1}</li><li>${tx.how2}</li><li>${tx.how3}</li></ul>
       ${doneToday ? `<div class="big">${tx.dailyDone}<br><b>${fmtAlt(save.dailyScore * METERS_PER_POINT)}</b></div>` : ''}
       <div class="row">${doneToday ? '' : `<button id="daily">${tx.daily}</button>`}<button class="${doneToday ? '' : 'alt'}" id="free">${tx.free}</button></div>
       ${sdk.hasAdblock() ? `<div class="dim" style="margin-top:8px">${tx.adblock}</div>` : ''}</div></div>
-    <div></div>${topRight()}`;
+    <div class="age">13+</div>${topRight()}`;
   document.getElementById('daily')?.addEventListener('click', () => start('daily'));
   document.getElementById('free')?.addEventListener('click', () => start('free'));
   bindCommon();
@@ -241,7 +242,7 @@ function showResult(v: Res['v'], text: string, allowOffer = true): void {
 function summary(): void {
   phase = 'summary'; sdk.gameplay(false);
   ads.finishRound();
-  if (mode === 'daily') { save.dailyDate = todayKey(); save.dailyScore = points; }
+  if (mode === 'daily') { if (save.dailyDate !== todayKey()) save.days++; save.dailyDate = todayKey(); save.dailyScore = points; }
   const newBest = points > save.best; if (newBest) save.best = points;
   const earned = Math.floor(points / 10); save.coins += earned; persist();
   if (newBest && points > 0 && ads.completed >= 2) sdk.happytime(); // sparsam: nur bei neuem Bestwert
@@ -249,10 +250,10 @@ function summary(): void {
     const better = r.v.points < 100 ? betterExample(lang, r.q, r.v.points) : null;
     return `<tr><td>${esc(qText(r.q))}<br><span class="dim">${r.text ? '“' + esc(r.text) + '”' : '—'}${better ? ` · ${tx.better} ${esc(better)}` : ''}</span></td><td><b>+${r.v.points}</b></td></tr>`;
   }).join('');
-  app.innerHTML = `${hud()}<div class="center" style="max-height:78vh;overflow:auto"><div class="card"><div class="kicker">${tx.summary}</div>
+  app.innerHTML = `${hud()}<div class="center"><div class="card"><div class="kicker">${tx.summary}</div>
     <div class="tier t4">${fmtAlt(points * METERS_PER_POINT)}</div><div class="big">${points} ${tx.pts}${newBest ? ' ★' : ''} · +${earned} ${tx.coinsLabel}</div>
-    <table class="sum">${rows}</table>
-    <div class="row"><button id="share">${tx.share}</button><button class="alt" id="again">${tx.again}</button><button class="alt" id="mn">${tx.menu}</button></div></div></div><div></div>`;
+    <div class="sumscroll"><table class="sum">${rows}</table></div></div></div>
+    <div class="bottom"><button id="share">${tx.share}</button><button class="alt" id="again">${tx.again}</button><button class="alt" id="mn">${tx.menu}</button></div>`;
   arm('again');
   document.getElementById('share')!.addEventListener('click', async (e) => {
     const txt = `Updraft ${todayKey()} · ${fmtAlt(points * METERS_PER_POINT)} · ${points} ${tx.pts}\n` + results.map((r) => ['⬜', '🟦', '🟩', '🟨', '🟪'][Math.max(0, r.v.tier)] ?? '⬛').join('');

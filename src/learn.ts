@@ -4,7 +4,7 @@ import { readSave, writeSave } from './sdk.ts';
 import { setLearned, norm, PACKS, PROMOTE_MIN, type Learned } from './quiz.ts';
 
 // Adresse des gemeinsamen Servers (server/worker.js). Leer = nur lokal.
-const REMOTE: string = (import.meta.env?.VITE_LEARN_URL as string | undefined) ?? '';
+const remoteUrl = (): string => (globalThis as { __LEARN_URL?: string }).__LEARN_URL ?? (import.meta.env?.VITE_LEARN_URL as string | undefined) ?? '';
 const LS = 'updraft.learned.v1';
 type Counts = Record<string, Record<string, { t: string; n: number }>>; // «lang:cat» → key → {t, n}
 
@@ -36,11 +36,11 @@ function apply(lang: string): void {
 /** Beim Start: gemeinsame Antworten holen (4 s Zeitlimit) und anwenden. Scheitert still. */
 export async function syncLearned(lang: string): Promise<void> {
   local = load(); // erst nach SDK-Start lesen: dann kommt der Stand aus dem Data-Modul
-  if (REMOTE) {
+  if (remoteUrl()) {
     try {
       const ctl = new AbortController();
       const t = setTimeout(() => ctl.abort(), 4000);
-      const r = await fetch(`${REMOTE}/answers?lang=${encodeURIComponent(lang)}`, { signal: ctl.signal });
+      const r = await fetch(`${remoteUrl()}/answers?lang=${encodeURIComponent(lang)}`, { signal: ctl.signal });
       clearTimeout(t);
       if (r.ok) {
         const data = (await r.json()) as Record<string, Record<string, { t: string; n: number }>>;
@@ -61,9 +61,9 @@ export function reportAnswer(lang: string, cat: string, text: string): void {
   m[key] = { t: clean, n: (m[key]?.n ?? 0) + 1 };
   save(local);
   apply(lang);
-  if (REMOTE) {
+  if (remoteUrl()) {
     try {
-      void fetch(`${REMOTE}/report`, {
+      void fetch(`${remoteUrl()}/report`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ lang, cat, text: clean }),
@@ -73,5 +73,5 @@ export function reportAnswer(lang: string, cat: string, text: string): void {
   }
 }
 
-export function hasSharedServer(): boolean { return REMOTE !== ''; }
+export function hasSharedServer(): boolean { return remoteUrl() !== ''; }
 export { PROMOTE_MIN };

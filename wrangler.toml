@@ -1,0 +1,9 @@
+# Cloudflare-Worker für den Updraft-Lernserver (dauerhaft, gratis).
+name = "updraft-learn"
+main = "server/worker.js"
+compatibility_date = "2026-12-01"
+
+# Nach «wrangler kv namespace create ANSWERS» die ausgegebene id hier eintragen.
+[[kv_namespaces]]
+binding = "ANSWERS"
+id = "FILL_IN_AFTER_CREATE"

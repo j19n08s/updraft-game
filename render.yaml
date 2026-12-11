@@ -1,16 +1,14 @@
 # Render-Blueprint für den Updraft-Lernserver (nur server/, kein Spielbau nötig).
+# Gratis-Plan: kein Speicher. Der Dienst schläft nach 15 Minuten ein, und beim Neustart sind die
+# gelernten Antworten weg (der Server schreibt in eine temporäre Datei). Für Dauerbetrieb auf «starter» + Disk wechseln.
 services:
   - type: web
     name: updraft-learn
     runtime: node
-    plan: starter            # «free» hat keinen Speicher: gelernte Antworten gingen bei jedem Neustart verloren
+    plan: free
     buildCommand: echo ok
     startCommand: node server/server.mjs
     healthCheckPath: /answers?lang=en
     envVars:
       - key: DATA
-        value: /data/answers.json
-    disk:
-      name: answers
-      mountPath: /data
-      sizeGB: 1
+        value: /tmp/answers.json

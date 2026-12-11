@@ -31,3 +31,10 @@ Grenze: KV erlaubt am Tag rund 1000 Schreibvorgänge (jede Meldung und jede Ents
 
 ## CrazyGames
 Beim Einreichen den Server nennen. Gesendet werden nur Sprache, Kategorie und der getippte Text.
+
+## Von Hand prüfen
+    node tools/review.mjs            Wort für Wort durchgehen (a = aufnehmen, u = andere Kategorie, r = ablehnen)
+    node tools/review.mjs list       nur anzeigen
+    node tools/review.mjs stats      Zahlen je Sprache
+    node tools/review.mjs remove de animal Quokka     freigegebenes Wort wieder entfernen
+Das Werkzeug liest Adresse und Geheimnis aus `C:\Users\murij\.updraft\`.
